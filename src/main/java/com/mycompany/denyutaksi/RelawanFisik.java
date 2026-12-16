@@ -1,34 +1,70 @@
 package com.mycompany.denyutaksi;
 
 public class RelawanFisik extends PartisipanAksi implements SertifikatRelawan, VerifikasiData {
-    private String divisiTugas;
+    private static final long serialVersionUID = 1L;
+    public static final int SHIFT_STANDAR_JAM = 8;
 
-    public RelawanFisik(int id, String nama, String namaProgram, String divisiTugas) {
-        super(id, nama, namaProgram);
-        this.divisiTugas = divisiTugas;
+    private String divisiTugas;
+    private int durasiShiftJam;
+
+    public RelawanFisik(int id, String nama, String kontak, String namaProgram, String divisiTugas) {
+        this(id, nama, kontak, namaProgram, divisiTugas, SHIFT_STANDAR_JAM);
+    }
+
+    public RelawanFisik(int id, String nama, String kontak, String namaProgram,
+                        String divisiTugas, int durasiShiftJam) {
+        super(id, nama, kontak, namaProgram);
+        setDivisiTugas(divisiTugas);
+        setDurasiShiftJam(durasiShiftJam);
     }
 
     public String getDivisiTugas() {
         return this.divisiTugas;
     }
 
-    @Override
-    public void caraPartisipasi() {
-        System.out.println("    -> Aktivitas : Bertugas langsung di lapangan pada divisi " + this.divisiTugas + ".");
+    public final void setDivisiTugas(String divisiTugas) {
+        if (divisiTugas == null || divisiTugas.isBlank()) {
+            throw new IllegalArgumentException("Divisi tugas relawan tidak boleh kosong.");
+        }
+        this.divisiTugas = divisiTugas.trim();
+    }
+
+    public int getDurasiShiftJam() {
+        return this.durasiShiftJam;
+    }
+
+    public final void setDurasiShiftJam(int durasiShiftJam) {
+        if (durasiShiftJam <= 0 || durasiShiftJam > 24) {
+            throw new IllegalArgumentException("Durasi shift relawan harus antara 1 hingga 24 jam.");
+        }
+        this.durasiShiftJam = durasiShiftJam;
     }
 
     @Override
-    public void hitungTargetAksi() {
-        System.out.println("    -> Target Aksi: Menyelesaikan 8 jam shift kerja lapangan.");
+    public String getInfoTeks() {
+        return String.format("[Relawan #%03d] %s | Divisi: %s (%d jam) | Program: %s",
+                getId(), getNama(), this.divisiTugas, this.durasiShiftJam, getNamaProgram());
     }
 
     @Override
-    public void cetakSertifikat() {
-        System.out.println("    -> [Sertifikat] E-Sertifikat Relawan diterbitkan untuk " + getNama() + ".");
+    public String caraPartisipasi() {
+        return "Bertugas langsung di lapangan pada divisi " + this.divisiTugas + ".";
     }
 
     @Override
-    public void verifikasiBerkas() {
-        System.out.println("    -> [Verifikasi] Berkas pendaftaran dan identitas relawan telah divalidasi.");
+    public String hitungTargetAksi() {
+        return "Menyelesaikan " + this.durasiShiftJam + " jam kerja lapangan dan laporan dokumentasi.";
+    }
+
+    @Override
+    public String cetakSertifikat() {
+        return "[E-Sertifikat Relawan] Diterbitkan untuk " + getNama()
+                + " atas dedikasi di divisi " + this.divisiTugas + ".";
+    }
+
+    @Override
+    public String verifikasiBerkas() {
+        setTerverifikasi(true);
+        return "[Verifikasi Relawan] KTP dan surat kesediaan relawan " + getNama() + " telah valid.";
     }
 }

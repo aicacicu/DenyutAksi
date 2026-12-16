@@ -1,27 +1,60 @@
 package com.mycompany.denyutaksi;
 
 public class DonasiBarang extends PartisipanAksi implements SertifikatRelawan {
+    private static final long serialVersionUID = 1L;
+
     private String jenisBarang;
     private int jumlahBarang;
 
-    public DonasiBarang(int id, String nama, String namaProgram, String jenisBarang, int jumlahBarang) {
-        super(id, nama, namaProgram);
-        this.jenisBarang = jenisBarang;
+    public DonasiBarang(int id, String nama, String kontak, String namaProgram,
+                        String jenisBarang, int jumlahBarang) {
+        super(id, nama, kontak, namaProgram);
+        setJenisBarang(jenisBarang);
+        setJumlahBarang(jumlahBarang);
+    }
+
+    public String getJenisBarang() {
+        return this.jenisBarang;
+    }
+
+    public final void setJenisBarang(String jenisBarang) {
+        if (jenisBarang == null || jenisBarang.isBlank()) {
+            throw new IllegalArgumentException("Jenis barang logistik tidak boleh kosong.");
+        }
+        this.jenisBarang = jenisBarang.trim();
+    }
+
+    public int getJumlahBarang() {
+        return this.jumlahBarang;
+    }
+
+    public final void setJumlahBarang(int jumlahBarang) {
+        if (jumlahBarang <= 0) {
+            throw new IllegalArgumentException("Jumlah barang logistik harus lebih dari 0.");
+        }
         this.jumlahBarang = jumlahBarang;
     }
 
     @Override
-    public void caraPartisipasi() {
-        System.out.println("    -> Aktivitas : Menyerahkan bantuan logistik berupa " + this.jumlahBarang + " " + this.jenisBarang + ".");
+    public String getInfoTeks() {
+        return String.format("[Donasi Logistik #%03d] %s | %d %s | Program: %s",
+                getId(), getNama(), this.jumlahBarang, this.jenisBarang, getNamaProgram());
     }
 
     @Override
-    public void hitungTargetAksi() {
-        System.out.println("    -> Target Aksi: Pemeriksaan kelayakan dan penyortiran barang logistik.");
+    public String caraPartisipasi() {
+        return "Menyerahkan bantuan logistik berupa " + this.jumlahBarang + " unit " + this.jenisBarang + ".";
     }
 
     @Override
-    public void cetakSertifikat() {
-        System.out.println("    -> [Sertifikat] Piagam apresiasi donatur logistik diterbitkan untuk " + getNama() + ".");
+    public String hitungTargetAksi() {
+        return "Pemeriksaan kelayakan, penyortiran, dan distribusi "
+                + this.jumlahBarang + " unit " + this.jenisBarang + ".";
+    }
+
+    @Override
+    public String cetakSertifikat() {
+        return "[Piagam Donatur Logistik] Apresiasi diterbitkan untuk " + getNama()
+                + " (" + this.jumlahBarang + " " + this.jenisBarang + ").";
     }
 }

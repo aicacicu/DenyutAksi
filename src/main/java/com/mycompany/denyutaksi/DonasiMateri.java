@@ -1,29 +1,48 @@
 package com.mycompany.denyutaksi;
 
 public class DonasiMateri extends PartisipanAksi implements VerifikasiData {
-    private int jumlahDonasi;
+    private static final long serialVersionUID = 1L;
+    public static final int DONASI_MINIMAL_RUPIAH = 10000;
 
-    public DonasiMateri(int id, String nama, String namaProgram, int jumlahDonasi) {
-        super(id, nama, namaProgram);
-        this.jumlahDonasi = jumlahDonasi;
+    private long jumlahDonasi;
+
+    public DonasiMateri(int id, String nama, String kontak, String namaProgram, long jumlahDonasi) {
+        super(id, nama, kontak, namaProgram);
+        setJumlahDonasi(jumlahDonasi);
     }
 
-    public int getJumlahDonasi() {
+    public long getJumlahDonasi() {
         return this.jumlahDonasi;
     }
 
-    @Override
-    public void caraPartisipasi() {
-        System.out.println("    -> Aktivitas : Menyalurkan donasi dana finansial sebesar Rp" + this.jumlahDonasi + ".");
+    public final void setJumlahDonasi(long jumlahDonasi) {
+        if (jumlahDonasi < DONASI_MINIMAL_RUPIAH) {
+            throw new IllegalArgumentException(
+                    "Nominal donasi minimal Rp" + String.format("%,d", DONASI_MINIMAL_RUPIAH) + ".");
+        }
+        this.jumlahDonasi = jumlahDonasi;
     }
 
     @Override
-    public void hitungTargetAksi() {
-        System.out.println("    -> Target Aksi: Validasi pencairan dana bantuan 100% tersalurkan.");
+    public String getInfoTeks() {
+        return String.format("[Donasi Dana #%03d] %s | Rp%,d | Program: %s",
+                getId(), getNama(), this.jumlahDonasi, getNamaProgram());
     }
 
     @Override
-    public void verifikasiBerkas() {
-        System.out.println("    -> [Verifikasi] Bukti transfer/pembayaran donasi dana telah diverifikasi.");
+    public String caraPartisipasi() {
+        return "Menyalurkan donasi dana sebesar Rp" + String.format("%,d", this.jumlahDonasi) + ".";
+    }
+
+    @Override
+    public String hitungTargetAksi() {
+        return "Validasi pencairan dana Rp" + String.format("%,d", this.jumlahDonasi) + " agar 100% tersalurkan.";
+    }
+
+    @Override
+    public String verifikasiBerkas() {
+        setTerverifikasi(true);
+        return "[Verifikasi Dana] Bukti transfer Rp" + String.format("%,d", this.jumlahDonasi)
+                + " dari " + getNama() + " telah terkonfirmasi.";
     }
 }
