@@ -10,8 +10,8 @@ import java.util.function.Consumer;
 
 public class LoginController {
 
-    private static final String DEFAULT_USERNAME = "admin";
-    private static final String DEFAULT_PASSWORD = "aksi123";
+    private static final String DEFAULT_USERNAME = "ayis";
+    private static final String DEFAULT_PASSWORD = "denyutaksi";
 
     @FXML private TextField txtUser;
     @FXML private PasswordField txtPass;
@@ -40,7 +40,7 @@ public class LoginController {
             }
         } else {
             this.lblInfoLogin.setText("Username atau kata sandi salah.");
-            DialogHelper.tampilkanError("Login Gagal", "Kredensial Salah", "Gunakan username 'admin' dan kata sandi 'aksi123'.");
+            DialogHelper.tampilkanError("Login Gagal", "Kredensial Salah", "Periksa kembali username dan kata sandi Anda.");
         }
     }
 
