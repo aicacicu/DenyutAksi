@@ -1,4 +1,4 @@
-package com.mycompany.denyutaksi;
+package com.mycompany.denyutaksi.model;
 
 public class DonasiBarang extends PartisipanAksi implements SertifikatRelawan {
     private static final long serialVersionUID = 1L;

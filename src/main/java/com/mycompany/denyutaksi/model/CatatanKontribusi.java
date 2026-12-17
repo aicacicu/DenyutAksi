@@ -1,4 +1,4 @@
-package com.mycompany.denyutaksi;
+package com.mycompany.denyutaksi.model;
 
 import java.io.FileWriter;
 import java.io.IOException;

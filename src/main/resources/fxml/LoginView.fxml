@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.denyutaksi.controller.LoginController"
+      alignment="CENTER" spacing="14" prefWidth="440" prefHeight="340"
+      style="-fx-background-color: #F4F7F9; -fx-font-family: 'Poppins';">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <VBox spacing="12" maxWidth="360"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #DCE4EC; -fx-border-radius: 8;">
+        <padding>
+            <Insets top="24" right="24" bottom="24" left="24"/>
+        </padding>
+
+        <Label text="DENYUT AKSI" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1B4F72;"/>
+        <Label text="Portal Koordinator Aksi Sosial &amp; Logistik" style="-fx-font-size: 12px; -fx-text-fill: #5D6D7E;"/>
+
+        <GridPane hgap="10" vgap="10">
+            <Label text="Username" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtUser" promptText="admin" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Kata Sandi" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <PasswordField fx:id="txtPass" promptText="aksi123" onAction="#handleLogin"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <Label fx:id="lblInfoLogin" text="" style="-fx-text-fill: #C0392B; -fx-font-size: 12px;"/>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="btnReset" text="Bersihkan" onAction="#handleReset"
+                    style="-fx-background-color: #EAEDED; -fx-text-fill: #2C3E50;"/>
+            <Button fx:id="btnMasuk" text="Masuk" onAction="#handleLogin"
+                    style="-fx-background-color: #1F618D; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+
+    <Label text="Login default: admin / aksi123" style="-fx-font-size: 11px; -fx-text-fill: #7F8C8D;"/>
+</VBox>

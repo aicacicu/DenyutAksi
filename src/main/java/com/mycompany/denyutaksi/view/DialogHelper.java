@@ -1,4 +1,4 @@
-package com.mycompany.denyutaksi;
+package com.mycompany.denyutaksi.view;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;

@@ -1,4 +1,4 @@
-package com.mycompany.denyutaksi;
+package com.mycompany.denyutaksi.model;
 
 public class RelawanFisik extends PartisipanAksi implements SertifikatRelawan, VerifikasiData {
     private static final long serialVersionUID = 1L;

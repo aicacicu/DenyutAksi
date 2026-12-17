@@ -1,4 +1,4 @@
-package com.mycompany.denyutaksi;
+package com.mycompany.denyutaksi.model;
 
 public class DonasiMateri extends PartisipanAksi implements VerifikasiData {
     private static final long serialVersionUID = 1L;
